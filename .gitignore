@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+smart_contracts/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+backend/__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Hardhat
+smart_contracts/artifacts/
+smart_contracts/cache/
+smart_contracts/.openzeppelin/
+
+# Environment
+.env
+backend/.env
+
+# Contract deployment (generated at runtime)
+backend/contract_address.json
+
+# React build
+frontend/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
