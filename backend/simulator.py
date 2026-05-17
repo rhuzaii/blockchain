@@ -68,11 +68,11 @@ class SensorSimulator:
                 pollution = round(random.uniform(0.0, 100.0), 2)
                 fish_density = int(random.uniform(0, 80))
         else:
-            # Normal reading ranges
-            temperature = round(random.uniform(20.0, 32.0), 2)
-            ph = round(random.uniform(7.5, 8.5), 2)
-            pollution = round(random.uniform(0.0, 100.0), 2)
-            fish_density = int(random.uniform(0, 200))
+            # Normal reading ranges — kept tight so anomalies are clearly separable
+            temperature = round(random.uniform(22.0, 30.0), 2)
+            ph = round(random.uniform(7.6, 8.4), 2)
+            pollution = round(random.uniform(0.0, 35.0), 2)
+            fish_density = int(random.uniform(80, 180))
 
         # Add small GPS drift to simulate buoy movement
         latitude = round(pos["latitude"] + random.uniform(-0.01, 0.01), 6)

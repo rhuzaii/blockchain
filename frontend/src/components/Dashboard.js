@@ -94,7 +94,7 @@ function StatCard({ label, value, sub, color }) {
 function Dashboard({ data }) {
   if (!data) {
     return (
-      <div style={{ ...styles.container, color: COLORS.muted, textAlign: "center", paddingTop: "60px" }}>
+      <div style={{ padding: "60px 24px 24px", color: COLORS.muted, textAlign: "center" }}>
         No dashboard data available. Make sure the backend is running and click Simulate.
       </div>
     );

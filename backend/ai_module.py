@@ -21,12 +21,14 @@ class AnomalyDetector:
 
     FEATURE_ORDER = ["temperature", "ph", "pollution", "fish_density"]
 
-    # Normal distribution parameters for training data generation
+    # Normal distribution parameters — must match simulator's normal output ranges
+    # Normal:  temp 22–30, ph 7.6–8.4, pollution 0–35, fish_density 80–180
+    # Anomaly: temp 36–42, ph 5.5–6.8, pollution 80–150, fish_density 0–50
     NORMAL_PARAMS = {
-        "temperature": (26.0, 2.0),      # mean=26°C, std=2
-        "ph":          (8.1, 0.2),       # slightly alkaline ocean water
-        "pollution":   (20.0, 10.0),     # low background pollution
-        "fish_density":(100.0, 30.0),    # moderate density
+        "temperature": (26.0, 2.0),   # centre of 22–30 range
+        "ph":          (8.0, 0.2),    # centre of 7.6–8.4 range
+        "pollution":   (17.5, 7.0),   # centre of 0–35 range
+        "fish_density":(130.0, 25.0), # centre of 80–180 range
     }
 
     def __init__(self):
@@ -46,9 +48,9 @@ class AnomalyDetector:
         samples = []
         for feature in self.FEATURE_ORDER:
             mean, std = self.NORMAL_PARAMS[feature]
-            col = rng.normal(loc=mean, scale=std, size=100)
+            col = rng.normal(loc=mean, scale=std, size=500)
             samples.append(col)
-        return np.column_stack(samples)  # shape (100, 4)
+        return np.column_stack(samples)  # shape (500, 4)
 
     def detect(self, reading: Dict[str, Any]) -> Dict[str, Any]:
         """
